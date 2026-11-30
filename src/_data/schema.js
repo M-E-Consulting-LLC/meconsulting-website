@@ -56,7 +56,7 @@ export default function () {
     areaServed: states.map((s) => ({ '@type': 'State', name: STATE_NAMES[s] || s })),
     knowsAbout: services,
     memberOf: (site.memberships || []).map((m) => ({ '@type': 'Organization', name: m })),
-    sameAs: [site.linkedin, site.facebook].filter(Boolean),
+    sameAs: [site.linkedin, site.facebook, site.google_business_profile].filter(Boolean),
     department: offices.slice(1).map((o) => ({
       '@type': 'ProfessionalService',
       name: `${site.name} (${o.name})`,
