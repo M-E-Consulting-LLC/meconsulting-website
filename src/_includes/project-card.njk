@@ -8,7 +8,7 @@
   {%- if d.photos and d.photos.length %}
   <button type="button" class="card-photo" data-gallery="{{ d.photos | json }}" data-title="{{ d.title }}"
     aria-label="{% if d.photos.length > 1 %}View {{ d.photos.length }} photos of {{ d.title }}{% else %}Enlarge photo of {{ d.title }}{% endif %}">
-    <img src="{{ d.photos[0] }}" alt="{{ d.title }}" loading="lazy">
+    <img src="{{ d.photos[0] }}" alt="{{ d.title }}" loading="lazy" sizes="(min-width: 1100px) 380px, (min-width: 700px) 50vw, 100vw">
     {%- if not linkMarket %}<span class="tag">{{ tagLabel }}</span>{% endif %}
     <span class="zoom" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>{% if d.photos.length > 1 %}View photos{% else %}Enlarge{% endif %}</span>
     {%- if d.photos.length > 1 %}
@@ -16,7 +16,7 @@
     {%- endif %}
   </button>
   {%- else %}
-  <div class="card-nophoto" aria-hidden="true">{% if not linkMarket %}<span class="tag">{{ tagLabel }}</span>{% endif %}<img src="/images/me-logo.jpg" alt="" class="nophoto-logo"></div>
+  <div class="card-nophoto" aria-hidden="true">{% if not linkMarket %}<span class="tag">{{ tagLabel }}</span>{% endif %}<img eleventy:ignore src="/images/me-logo.jpg" alt="" class="nophoto-logo"></div>
   {%- endif %}
   {%- if linkMarket %}<a class="tag card-tag" href="{{ marketHref }}" aria-label="All {{ d.market }} projects">{{ tagLabel }}</a>{% endif %}
   <ul class="chips" aria-label="Systems M&amp;E designed">

@@ -23,14 +23,14 @@ description: "M&E Consulting designs mechanical, electrical, plumbing, fire prot
     </div>
     <dl class="stats">
       {%- for st in home.stats %}<div><dt>{{ st.label }}</dt><dd{% if st.value.length > 9 %} class="small"{% endif %}>{{ st.value }}</dd></div>{% endfor %}
-      <div class="cert"><dt>Certified</dt><dd><img src="/images/sba-sdvosb.jpg" alt="SBA Service-Disabled Veteran-Owned certified">SDVOSB · Hudson Initiative</dd></div>
+      <div class="cert"><dt>Certified</dt><dd><img eleventy:ignore src="/images/sba-sdvosb.jpg" alt="SBA Service-Disabled Veteran-Owned certified">SDVOSB · Hudson Initiative</dd></div>
     </dl>
   </div>
 
   {%- if slides.length %}
   <div class="hero-stage" data-hero>
     {%- for s in slides %}
-    <img src="{{ s.photo }}" alt="{{ s.title }}" style="object-position: {{ s.focus }}" class="{% if loop.first %}active{% endif %}" {% if not loop.first %}loading="lazy"{% endif %}>
+    <img src="{{ s.photo }}" alt="{{ s.title }}" style="object-position: {{ s.focus }}" class="{% if loop.first %}active{% endif %}" sizes="100vw" {% if loop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
     {%- endfor %}
   </div>
   <div class="wrap hero-caption">
@@ -98,12 +98,12 @@ description: "M&E Consulting designs mechanical, electrical, plumbing, fire prot
   <div class="wrap split">
     <div class="main feature-photos" data-feature data-title="{{ fp.data.title }}" data-gallery="{{ fp.data.photos | json }}">
       <button type="button" class="feature-main" data-feature-open aria-label="Enlarge photo">
-        <img src="{{ fp.data.photos[0] }}" alt="{{ fp.data.title }}" data-feature-img>
+        <img eleventy:ignore src="{{ fp.data.photos[0] }}" alt="{{ fp.data.title }}" data-feature-img>
       </button>
       {%- if fp.data.photos.length > 1 %}
       <div class="feature-thumbs" role="group" aria-label="Project photos">
         {%- for ph in fp.data.photos %}{% if loop.index <= 5 %}
-        <button type="button" data-feature-thumb="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="Show photo {{ loop.index }}"><img src="{{ ph }}" alt="" loading="lazy"></button>
+        <button type="button" data-feature-thumb="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="Show photo {{ loop.index }}"><img src="{{ ph }}" alt="" loading="lazy" sizes="160px"></button>
         {%- endif %}{% endfor %}
       </div>
       {%- endif %}

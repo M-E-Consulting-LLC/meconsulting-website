@@ -21,7 +21,7 @@ description: "Meet the engineers, designers and staff of M&E Consulting in Lafay
     <div class="leaders">
       {%- for l in leaders %}
       <article class="leader">
-        {%- if l.data.photo %}<img src="{{ l.data.photo }}" alt="{{ l.data.name }}" loading="lazy">{% endif %}
+        {%- if l.data.photo %}<img src="{{ l.data.photo }}" alt="{{ l.data.name }}" loading="lazy" sizes="(max-width: 560px) 100vw, 200px">{% endif %}
         <div class="body">
           <h2>{{ l.data.name }}{% if l.data.credentials %}<small>, {{ l.data.credentials }}</small>{% endif %}</h2>
           <p class="role">{{ l.data.title }}</p>
@@ -46,7 +46,7 @@ description: "Meet the engineers, designers and staff of M&E Consulting in Lafay
     <div class="people">
       {%- for p in collections.team %}{% if p.data.department != "Leadership" %}
       <article class="person" data-dept="{{ p.data.department }}">
-        {%- if p.data.photo %}<img src="{{ p.data.photo }}" alt="{{ p.data.name }}" loading="lazy">{% else %}<div class="initials" aria-hidden="true">{{ p.data.name | initials }}</div>{% endif %}
+        {%- if p.data.photo %}<img src="{{ p.data.photo }}" alt="{{ p.data.name }}" loading="lazy" sizes="(min-width: 900px) 260px, 50vw">{% else %}<div class="initials" aria-hidden="true">{{ p.data.name | initials }}</div>{% endif %}
         <div class="body">
           <h3>{{ p.data.name }}{% if p.data.credentials %}, {{ p.data.credentials }}{% endif %}</h3>
           <p>{{ p.data.title }}</p>

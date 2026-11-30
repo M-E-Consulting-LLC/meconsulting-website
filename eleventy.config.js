@@ -2,7 +2,20 @@
 // Content lives in src/projects, src/team and src/jobs (one Markdown file each),
 // edited by staff through the admin page at /admin.
 
+import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
+
 export default function (eleventyConfig) {
+  // Resize photos at build time: each <img> pointing at a JPG/PNG/WebP becomes a <picture>
+  // with WebP + JPEG at a few widths, so phones and small cards don't download full-size files.
+  // Add the attribute eleventy:ignore to an <img> to leave it untouched.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    extensions: 'html',
+    formats: ['webp', 'jpeg'],
+    widths: [480, 960, 1600],
+    svgShortCircuit: true,
+    htmlOptions: { imgAttributes: { loading: 'lazy', decoding: 'async' } }
+  });
+
   // Copy static files straight through to the built site
   eleventyConfig.addPassthroughCopy({ 'src/images': 'images' });
   eleventyConfig.addPassthroughCopy({ 'src/css': 'css' });
