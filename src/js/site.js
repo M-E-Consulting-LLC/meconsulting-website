@@ -137,6 +137,12 @@
       }
     });
   }
+  // Project page photo grid: each photo opens the viewer at that photo
+  $$('[data-gallery][data-start]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      try { openViewer(JSON.parse(b.getAttribute('data-gallery')), +b.getAttribute('data-start') || 0, b.getAttribute('data-title'), b); } catch (e) {}
+    });
+  });
   $$('[data-gallery].card-photo').forEach(function (b) {
     b.addEventListener('click', function () {
       try { openViewer(JSON.parse(b.getAttribute('data-gallery')), 0, b.getAttribute('data-title'), b); } catch (e) {}

@@ -1,0 +1,76 @@
+---
+layout: base.njk
+nav: projects
+pagination:
+  data: collections.projects
+  size: 1
+  alias: p
+  addAllPagesToCollections: true
+permalink: "/projects/{{ p.fileSlug }}/"
+eleventyComputed:
+  title: "{{ p.data.title }}"
+  seo_title: "{{ p.data.title }} | {{ p.data.market }} MEP Engineering | M&E Consulting"
+  description: "{{ p.data.title }}{% if p.data.details %}, {{ p.data.details }}{% endif %}.{% if p.data.systems.length %} M&E Consulting designed the {{ p.data.systems | systemsSentence(disciplines) }} systems.{% endif %}{% if p.data.status %} {{ p.data.status }}.{% endif %}"
+---
+{%- set d = p.data -%}
+{%- set marketHref = "/projects/#" + (d.market | slugify) -%}
+<section class="page-intro project-intro">
+  <div class="wrap">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/projects/">Projects</a> <span aria-hidden="true">/</span> <a href="{{ marketHref }}">{{ d.market }}</a></nav>
+    <h1>{{ d.title }}</h1>
+    {%- if d.details %}<p class="lead">{{ d.details }}</p>{% endif %}
+    {%- if d.status %}<p class="project-status mono">{{ d.status }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section project-detail">
+  <div class="wrap project-grid">
+    <div class="project-photos">
+      {%- if d.photos and d.photos.length %}
+      <button type="button" class="project-hero" data-gallery="{{ d.photos | json }}" data-start="0" data-title="{{ d.title }}" aria-label="Enlarge photo of {{ d.title }}">
+        <img src="{{ d.photos[0] }}" alt="{{ d.title }}" loading="eager" sizes="(min-width: 1100px) 760px, 100vw">
+      </button>
+      {%- if d.photos.length > 1 %}
+      <ul class="project-thumbs">
+        {%- for ph in d.photos %}{% if not loop.first %}
+        <li><button type="button" data-gallery="{{ d.photos | json }}" data-start="{{ loop.index0 }}" data-title="{{ d.title }}" aria-label="Enlarge photo {{ loop.index }} of {{ d.photos.length }}"><img src="{{ ph }}" alt="{{ d.title }}, photo {{ loop.index }}" sizes="(min-width: 1100px) 240px, 50vw"></button></li>
+        {%- endif %}{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- else %}
+      <div class="project-nophoto" aria-hidden="true"><img eleventy:ignore src="/images/me-logo.jpg" alt=""></div>
+      {%- endif %}
+    </div>
+
+    <aside class="project-facts">
+      <h2 class="facts-head mono">Systems M&amp;E designed</h2>
+      <ul class="chips boxed">
+        {%- for s in d.systems %}{% if disciplines[s] %}<li><img src="{{ disciplines[s].icon }}" alt="">{{ disciplines[s].label }}</li>{% endif %}{% endfor %}
+      </ul>
+      <dl class="facts">
+        <div><dt>Market</dt><dd><a href="{{ marketHref }}">{{ d.market }}</a></dd></div>
+        {%- if d.details %}<div><dt>Location &amp; partners</dt><dd>{{ d.details }}</dd></div>{% endif %}
+        <div><dt>Status</dt><dd>{{ d.status or "Completed" }}</dd></div>
+      </dl>
+      {%- if p.content | trim %}
+      <div class="project-story">{{ p.content | safe }}</div>
+      {%- endif %}
+      <div class="project-cta">
+        <a class="btn btn-primary" href="/contact/">Start a Project</a>
+        <a class="btn btn-outline" href="{{ marketHref }}">More {{ d.market }} projects</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{%- set related = collections.projects | inMarket(d.market) | exceptSlug(p.fileSlug) %}
+{%- if related.length %}
+<section class="section band-wash">
+  <div class="wrap">
+    <div class="section-head"><h2 class="display" style="font-size: clamp(28px, 3.5vw, 40px);">More {{ d.market }} projects</h2></div>
+    <div class="cards">
+      {%- for p in related %}{% if loop.index <= 3 %}{% include "project-card.njk" %}{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

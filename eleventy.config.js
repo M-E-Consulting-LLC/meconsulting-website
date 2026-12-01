@@ -39,6 +39,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('firstName', name => String(name).split(/\s+/)[0]);
   eleventyConfig.addFilter('json', v => JSON.stringify(v));
   eleventyConfig.addFilter('mailtoSubject', (to, subject) => 'mailto:' + String(to).replace(/\s+/g, '') + '?subject=' + encodeURIComponent(subject || ''));
+  // "HVAC, plumbing, electrical and fire alarm" from a project's systems list
+  eleventyConfig.addFilter('systemsSentence', (systems, disciplines) => {
+    const names = (systems || []).map(s => disciplines[s] && disciplines[s].label).filter(Boolean)
+      .map(n => (n === 'HVAC' ? n : n.toLowerCase()));
+    return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  });
+  eleventyConfig.addFilter('exceptSlug', (items, slug) => items.filter(i => i.fileSlug !== slug));
+  eleventyConfig.addFilter('newsDate', d => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }));
   eleventyConfig.addFilter('year', () => new Date().getFullYear());
 
   return {

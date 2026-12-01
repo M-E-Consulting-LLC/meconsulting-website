@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+<section class="page-intro">
+  <div class="wrap">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/news/">News</a></nav>
+    <h1>{{ title }}</h1>
+    <p class="news-date mono"><time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ page.date | newsDate }}</time></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap news-wrap">
+    {%- if image %}<img class="news-image" src="{{ image }}" alt="{{ title }}" loading="eager" sizes="(min-width: 900px) 820px, 100vw">{% endif %}
+    <div class="news-body">{{ content | safe }}</div>
+    {%- set rp = collections.projects | projectBySlug(project) if project else false %}
+    {%- if rp %}
+    <p class="news-project"><a class="btn btn-outline" href="/projects/{{ rp.fileSlug }}/">See the {{ rp.data.title }} project <span aria-hidden="true">&rarr;</span></a></p>
+    {%- endif %}
+    <p><a href="/news/">&larr; All news</a></p>
+  </div>
+</section>

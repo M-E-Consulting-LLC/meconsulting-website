@@ -29,9 +29,10 @@
     <span class="more">More {{ d.market }} projects <span aria-hidden="true">&rarr;</span></span>
   </a>
   {%- else %}
-  <div class="card-body">
+  <a class="card-body card-body-link" href="/projects/{{ p.fileSlug }}/">
     <h3>{{ d.title }}</h3>
     {%- if d.details %}<p>{{ d.details }}</p>{% endif %}
-  </div>
+    <span class="more">View project <span aria-hidden="true">&rarr;</span></span>
+  </a>
   {%- endif %}
 </article>

@@ -1,0 +1,36 @@
+---
+layout: base.njk
+title: News
+seo_title: "News | M&E Consulting · MEP Engineering in Lafayette & Houston"
+nav: news
+permalink: /news/
+description: "News from M&E Consulting: new projects, completed work, firm updates and awards."
+---
+<section class="page-intro">
+  <div class="wrap">
+    <p class="eyebrow">News</p>
+    <h1>What's new at M&amp;E.</h1>
+    <p class="lead">Project milestones, firm updates and news from our Lafayette and Houston offices.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ul class="news-list">
+      {%- for n in collections.news | reverse %}
+      <li>
+        <a class="news-item" href="{{ n.url }}">
+          {%- if n.data.image %}<img src="{{ n.data.image }}" alt="" loading="lazy" sizes="(min-width: 900px) 320px, 100vw">{% endif %}
+          <div>
+            <p class="news-date mono">{{ n.date | newsDate }}</p>
+            <h2>{{ n.data.title }}</h2>
+            {%- if n.data.summary %}<p>{{ n.data.summary }}</p>{% endif %}
+            <span class="more">Read more <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </li>
+      {%- else %}
+      <li><p>No news yet.</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

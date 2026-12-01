@@ -87,6 +87,30 @@ collections:
         hint: The first photo is the card photo. Drag to reorder. Wide exterior shots work best first.
         field: { label: Photo, name: photo, widget: image }
       - { label: Sort order, name: order, widget: number, value_type: int, default: 50, hint: Lower numbers show first within the market. }
+      - { label: Project write-up (optional), name: body, widget: markdown, required: false, hint: "A short paragraph or two for the project's own page: what the building is and what M&E designed. Helps the project show up in Google searches." }
+
+  # ---------------- News ----------------
+  - name: news
+    label: News
+    label_singular: News post
+    description: Short posts for the News page (new projects, completions, awards, firm news). Each post gets its own page.
+    folder: src/news
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{year}}-{{month}}-{{day}}-{{title}}'
+    media_folder: /src/images/news
+    public_folder: /images/news
+    summary: '{{date}} · {{title}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, time_format: false, date_format: 'MMM D, YYYY', format: 'YYYY-MM-DD' }
+      - { label: Summary, name: summary, widget: string, hint: One or two sentences shown on the News page and in Google results. }
+      - { label: Photo, name: image, widget: image, required: false }
+      - { label: Related project, name: project, widget: relation, collection: projects, value_field: '{{slug}}', search_fields: [title], display_fields: [title], required: false }
+      - { label: Post, name: body, widget: markdown }
 
   # ---------------- Team ----------------
   - name: team
