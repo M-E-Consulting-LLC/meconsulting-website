@@ -230,7 +230,7 @@ p { margin: 0; }
 @media (max-width: 560px) { .leader img { width: 100%; flex-basis: 100%; height: auto; aspect-ratio: 4 / 5; } }
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; }
 .person { background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; }
-.person img, .person .initials { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.person img, .person .initials { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .person .initials { background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 48px; font-weight: 700; }
 .person .body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 3px; }
 .person h3 { font-size: 17px; color: var(--navy); line-height: 1.3; }
