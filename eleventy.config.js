@@ -10,7 +10,7 @@ export default function (eleventyConfig) {
   // Add the attribute eleventy:ignore to an <img> to leave it untouched.
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     extensions: 'html',
-    formats: ['webp', 'jpeg'],
+    formats: ['svg', 'webp', 'jpeg'],   // 'svg' + svgShortCircuit keeps SVG icons as SVG
     widths: [480, 960, 1600],
     svgShortCircuit: true,
     htmlOptions: { imgAttributes: { loading: 'lazy', decoding: 'async' } }
