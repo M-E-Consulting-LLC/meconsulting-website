@@ -5,6 +5,18 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Basic security headers for every page.
+# The CSP is deliberately light: it blocks framing, plugins and off-site form posts
+# without restricting scripts, so the /admin editor (which talks to GitHub and Netlify) keeps working.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Content-Security-Policy = "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
+
 # Keep the admin page out of search engines
 [[headers]]
   for = "/admin/*"
