@@ -6,8 +6,6 @@ status: ''
 systems:
   - electrical
   - special-systems
-photos:
-  - /images/projects/booker-ii-road-elevated-tank/01.jpg
-  - /images/projects/booker-ii-road-elevated-tank/02.jpg
+photos: []
 order: 5
 ---

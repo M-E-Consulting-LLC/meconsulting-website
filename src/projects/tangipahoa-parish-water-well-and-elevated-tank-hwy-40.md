@@ -9,6 +9,5 @@ systems:
 photos:
   - /images/projects/tangipahoa-parish-water-well-and-elevated-tank-hwy-40/01.jpg
   - /images/projects/tangipahoa-parish-water-well-and-elevated-tank-hwy-40/02.jpg
-  - /images/projects/tangipahoa-parish-water-well-and-elevated-tank-hwy-40/03.jpg
 order: 4
 ---

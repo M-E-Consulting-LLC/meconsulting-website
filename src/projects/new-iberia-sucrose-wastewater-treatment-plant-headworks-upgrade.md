@@ -8,6 +8,5 @@ systems:
   - special-systems
 photos:
   - /images/projects/new-iberia-sucrose-wastewater-treatment-plant-headworks-upgrade/01.jpg
-  - /images/projects/new-iberia-sucrose-wastewater-treatment-plant-headworks-upgrade/02.jpg
 order: 3
 ---

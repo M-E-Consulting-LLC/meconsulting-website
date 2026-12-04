@@ -9,7 +9,5 @@ systems:
 photos:
   - /images/projects/lcg-beaver-park-lift-station-and-generator/01.jpg
   - /images/projects/lcg-beaver-park-lift-station-and-generator/02.jpg
-  - /images/projects/lcg-beaver-park-lift-station-and-generator/03.jpg
-  - /images/projects/lcg-beaver-park-lift-station-and-generator/04.jpg
 order: 6
 ---
