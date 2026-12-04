@@ -8,9 +8,10 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/projects/{{ p.fileSlug }}/"
 eleventyComputed:
-  title: "{{ p.data.title }}"
-  seo_title: "{{ p.data.title }} | {{ p.data.market }} MEP Engineering | M&E Consulting"
-  description: "{{ p.data.title }}{% if p.data.details %}, {{ p.data.details }}{% endif %}.{% if p.data.systems.length %} M&E Consulting designed the {{ p.data.systems | systemsSentence(disciplines) }} systems.{% endif %}{% if p.data.status %} {{ p.data.status }}.{% endif %}"
+  title: "{{ p.data.title | safe }}"
+  seo_title: "{{ p.data.title | safe }} | {{ p.data.market | safe }} MEP Engineering | M&E Consulting"
+  og_image: "{{ p.data.photos[0] if p.data.photos and p.data.photos.length else '' }}"
+  description: "{{ p.data.title | safe }}{% if p.data.details %}, {{ p.data.details | safe }}{% endif %}.{% if p.data.systems.length %} M&E Consulting designed the {{ p.data.systems | systemsSentence(disciplines) }}.{% endif %}{% if p.data.status %} {{ p.data.status }}.{% endif %}"
 ---
 {%- set d = p.data -%}
 {%- set marketHref = "/projects/#" + (d.market | slugify) -%}
